@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para ti ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Arial', sans-serif;
+    }
+
+    .card {
+      background: white;
+      width: 320px;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 20px;
+      min-height: 60px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+
+    }
+
+    img {
+  width: 100%;
+  border-radius: 15px;
+  margin-top: 15px;
+}
+
+    .buttons {
+      display: none;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1 id="text"></h1>
+
+    <img id="finalImage" src="foto_final.jpeg" style="display:none;" />
+
+    <button id="nextBtn">Siguiente 💌</button>
+
+    <div class="buttons" id="answerBtns">
+      <button id="yesBtn">Shí ❤️</button>
+      <button id="noBtn">no.</button>
+    </div>
+  </div>
+
+  <audio id="music" src="amor.mp3"></audio>
+
+  <script>
+    const texts = [
+      "Para : Astrid Guadalupe Huaman Almeyda 💕           De : Amochito",
+      "HOLIIII MI AMOOOR , Quería decirte algo desde hace días… diomio..",
+      "Cada momento contigo es especial para mí, desde el primer dia mi vida.. cada momento a tu lado es especial mi niña..✨",
+      "Y hay una pregunta que solo quiero hacerte a ti…",
+      "¿Quieres ser mi San Valentín? - hable ahora o calle para siempre askdasjaj💘"
+    ];
+
+    let index = 0;
+
+    const textElement = document.getElementById("text");
+    const nextBtn = document.getElementById("nextBtn");
+    const answerBtns = document.getElementById("answerBtns");
+    const yesBtn = document.getElementById("yesBtn");
+
+    textElement.textContent = texts[index];
+
+    nextBtn.addEventListener("click", () => {
+      index++;
+
+      if (index < texts.length) {
+        textElement.textContent = texts[index];
+      }
+
+      if (index === texts.length - 1) {
+        nextBtn.style.display = "none";
+        answerBtns.style.display = "flex";
+      }
+    });
+
+const music = document.getElementById("music");
+const finalImage = document.getElementById("finalImage");
+
+yesBtn.addEventListener("click", () => {
+  textElement.innerHTML = "Gracias por decir que shii ❤️‍🩹🥰<br>LAAMOOO MUSHO MI NIÑA.. ❤️‍🩹";
+  answerBtns.style.display = "none";
+
+  finalImage.style.display = "block";
+  music.play();
+
+  setInterval(createHeart, 300);
+});
+
+    function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.textContent = "❤️‍🩹";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 4000);
+}
+  </script>
+
+</body>
+</html>
